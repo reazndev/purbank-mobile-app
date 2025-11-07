@@ -13,6 +13,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
+      if (fontError) {
+        console.error('Font loading error:', fontError);
+      }
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, fontError]);

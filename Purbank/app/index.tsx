@@ -17,26 +17,26 @@ export default function WelcomeScreen() {
         
         <View style={styles.logoContainer}>
           {/* placeholder for logo */}
-          <FontAwesome5 name="university" size={100} color={colors.black} />
+          <FontAwesome5 name="university" size={100} color={colors.black} accessibilityLabel="Purbank logo" />
           <Text style={styles.brandName}>Purbank</Text>
         </View>
 
         <View style={styles.actionContainer}>
 
-          <Link href="/setup" asChild>
+          <Link href="/setup" asChild accessibilityRole="button">
             <TouchableOpacity style={styles.buttonPrimary}>
               <Text style={styles.buttonPrimaryText}>Setup</Text>
             </TouchableOpacity>
           </Link>
 
-          <Link href="/login" asChild>
+          <Link href="/login" asChild accessibilityRole="button">
             <TouchableOpacity style={styles.buttonSecondary}>
               <Text style={styles.buttonSecondaryText}>Log in from another device</Text>
             </TouchableOpacity>
           </Link>
 
           <Link href="/register" style={styles.textLink}>
-            Konto eröffnen
+            Create account
           </Link>
         </View>
 
