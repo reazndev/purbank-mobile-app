@@ -62,8 +62,7 @@ const styles = StyleSheet.create({
   },
   brandName: {
     fontSize: 32,
-    fontFamily: 'SpecialGothic-Regular',
-    fontWeight: '600',
+    fontFamily: 'SpecialGothic-Bold',
     color: colors.black,
     marginTop: 16,
   },
