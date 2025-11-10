@@ -1,15 +1,7 @@
-import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, Linking } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { Linking } from 'react-native';
-
-const colors = {
-  black: '#1D1D1D',
-  gray: '#BFBFBF',
-  white: '#EFEFEF',
-  accentLight: '#A5B3BA',
-  accentDark: '#5A7684',
-};
+import { PurbankColors } from '../constants/theme';
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -18,13 +10,13 @@ export default function RegisterScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton} accessibilityLabel="Back button">
-          <FontAwesome5 name="chevron-left" size={24} color={colors.black} />
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton} accessibilityLabel="Back button" accessibilityRole="button">
+          <FontAwesome5 name="chevron-left" size={24} color={PurbankColors.black} />
         </TouchableOpacity>
 
         {/* add logo */}
         <View style={styles.headerContainer}>
-          <FontAwesome5 name="university" size={30} color={colors.black} style={styles.headerIcon} accessibilityLabel="Purbank logo"/>
+          <FontAwesome5 name="university" size={30} color={PurbankColors.black} style={styles.headerIcon} accessibilityLabel="Purbank logo"/>
           <Text style={styles.headerBrandName}>Purbank</Text>
         </View>
 
@@ -40,8 +32,8 @@ export default function RegisterScreen() {
           </Text>
         </View>
 
-        <TouchableOpacity style={styles.footerIcon} onPress={() => Linking.openURL('https://purbank.ch/support')} accessibilityLabel="Support button">
-          <FontAwesome5 name="headset" size={24} color={colors.accentDark} />
+        <TouchableOpacity style={styles.footerIcon} onPress={() => Linking.openURL('https://purbank.ch/support').catch(err => console.error('Failed to open URL:', err))} accessibilityLabel="Support button" accessibilityRole="button">
+          <FontAwesome5 name="headset" size={24} color={PurbankColors.accentDark} />
         </TouchableOpacity>
 
       </View>
@@ -51,8 +43,8 @@ export default function RegisterScreen() {
 
 const styles = StyleSheet.create({
     safeArea: {
-    flex: 1,
-        backgroundColor: colors.white,
+        flex: 1,
+        backgroundColor: PurbankColors.white,
     },
     container: {
         flex: 1,
@@ -77,7 +69,7 @@ const styles = StyleSheet.create({
     headerBrandName: {
         fontFamily: 'SpecialGothic-Medium',
         fontSize: 24,
-        color: colors.black,
+        color: PurbankColors.black,
     },
     contentContainer: {
         flex: 1,
@@ -88,7 +80,7 @@ const styles = StyleSheet.create({
     mainText: {
         fontFamily: 'SpecialGothic-Regular',
         fontSize: 22,
-        color: colors.black,
+        color: PurbankColors.black,
         textAlign: 'center',
         lineHeight: 36,
         marginBottom: 20,
@@ -105,7 +97,7 @@ const styles = StyleSheet.create({
         width: 60,
         height: 60,
         borderRadius: 30,
-        backgroundColor: colors.accentLight,
+        backgroundColor: PurbankColors.accentLight,
         justifyContent: 'center',
         alignItems: 'center',
         marginBottom: 20,
