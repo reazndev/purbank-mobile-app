@@ -1,14 +1,7 @@
 import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 import { Link } from 'expo-router';
 import { FontAwesome5 } from '@expo/vector-icons';
-
-const colors = {
-  black: '#1D1D1D',
-  gray: '#BFBFBF',
-  white: '#EFEFEF',
-  accentLight: '#A5B3BA',
-  accentDark: '#5A7684',
-};
+import { PurbankColors } from '@/constants/theme';
 
 export default function WelcomeScreen() {
   return (
@@ -17,7 +10,7 @@ export default function WelcomeScreen() {
         
         <View style={styles.logoContainer}>
           {/* placeholder for logo */}
-          <FontAwesome5 name="university" size={100} color={colors.black} accessibilityLabel="Purbank logo" />
+          <FontAwesome5 name="university" size={100} color={PurbankColors.black} accessibilityLabel="Purbank logo" />
           <Text style={styles.brandName}>Purbank</Text>
         </View>
 
@@ -48,7 +41,7 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.white,
+    backgroundColor: PurbankColors.white,
   },
   container: {
     flex: 1,
@@ -63,7 +56,7 @@ const styles = StyleSheet.create({
   brandName: {
     fontSize: 32,
     fontFamily: 'SpecialGothic-Regular',
-    color: colors.black,
+    color: PurbankColors.black,
     marginTop: 16,
   },
   actionContainer: {
@@ -71,20 +64,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonPrimary: {
-    backgroundColor: colors.black,
+    backgroundColor: PurbankColors.black,
     paddingVertical: 16,
     width: '100%',
     alignItems: 'center',
     marginBottom: 16,
   },
   buttonPrimaryText: {
-    color: colors.white,
+    color: PurbankColors.white,
     fontSize: 16,
     fontFamily: 'SpecialGothic-Medium',
   },
   buttonSecondary: {
     backgroundColor: 'transparent',
-    borderColor: colors.accentDark,
+    borderColor: PurbankColors.accentDark,
     borderWidth: 1,
     paddingVertical: 16,
     width: '100%',
@@ -92,12 +85,12 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   buttonSecondaryText: {
-    color: colors.accentDark,
+    color: PurbankColors.accentDark,
     fontSize: 16,
     fontFamily: 'SpecialGothic-Medium',
   },
   textLink: {
-    color: colors.accentDark,
+    color: PurbankColors.accentDark,
     fontSize: 16,
     fontFamily: 'SpecialGothic-Regular',
   },

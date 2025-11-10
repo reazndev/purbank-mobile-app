@@ -8,6 +8,14 @@ import { Platform } from 'react-native';
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
+export const PurbankColors = {
+  black: '#1D1D1D',
+  gray: '#BFBFBF',
+  white: '#EFEFEF',
+  accentLight: '#A5B3BA',
+  accentDark: '#5A7684',
+};
+
 export const Colors = {
   light: {
     text: '#11181C',
