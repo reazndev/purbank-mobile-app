@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
+import { LanguageProvider } from '../contexts/LanguageContext';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -25,26 +26,28 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack>
-      <Stack.Screen 
-        name="index" 
-        options={{ headerShown: false }} 
-      />
-      
-      <Stack.Screen 
-        name="setup" 
-        options={{ headerShown: false }} 
-      />
-      
-      <Stack.Screen 
-        name="login" 
-        options={{ headerShown: false }} 
-      />
-      
-      <Stack.Screen 
-        name="register" 
-        options={{ headerShown: false }} 
-      />
-    </Stack>
+    <LanguageProvider>
+      <Stack>
+        <Stack.Screen 
+          name="index" 
+          options={{ headerShown: false }} 
+        />
+        
+        <Stack.Screen 
+          name="setup" 
+          options={{ headerShown: false }} 
+        />
+        
+        <Stack.Screen 
+          name="login" 
+          options={{ headerShown: false }} 
+        />
+        
+        <Stack.Screen 
+          name="register" 
+          options={{ headerShown: false }} 
+        />
+      </Stack>
+    </LanguageProvider>
   );
 }
