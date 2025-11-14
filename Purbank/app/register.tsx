@@ -2,9 +2,12 @@ import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, Linking } from 
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { PurbankColors } from '../constants/theme';
+import { useLanguage } from '../contexts/LanguageContext';
+import LanguageToggle from '../components/LanguageToggle';
 
 export default function RegisterScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -14,6 +17,8 @@ export default function RegisterScreen() {
           <FontAwesome5 name="chevron-left" size={24} color={PurbankColors.black} />
         </TouchableOpacity>
 
+        <LanguageToggle position="top-right" />
+
         {/* add logo */}
         <View style={styles.headerContainer}>
           <FontAwesome5 name="university" size={30} color={PurbankColors.black} style={styles.headerIcon} accessibilityLabel="Purbank logo"/>
@@ -22,13 +27,13 @@ export default function RegisterScreen() {
 
         <View style={styles.contentContainer}>
           <Text style={styles.mainText} accessibilityLabel="Interest text">
-            Vielen Dank für Ihr Interesse an {''}
+            {t('thankYouInterest')} {''}
             <Text style={styles.mediumText}>Purbank</Text>
             .
           </Text>
 
           <Text style={[styles.mainText, styles.instructionText]} accessibilityLabel="Visit text">
-            Zum Konto eröffnen {'\n'}bitte die nächste Filiale besuchen.
+            {t('toOpenAccount')} {'\n'}{t('visitNearestBranch')}
           </Text>
         </View>
 

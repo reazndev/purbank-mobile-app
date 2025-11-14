@@ -2,11 +2,17 @@ import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView } from 'react-na
 import { Link } from 'expo-router';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { PurbankColors } from '@/constants/theme';
+import { useLanguage } from '@/contexts/LanguageContext';
+import LanguageToggle from '@/components/LanguageToggle';
 
 export default function WelcomeScreen() {
+  const { t } = useLanguage();
+  
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
+        
+        <LanguageToggle position="top-right" />
         
         <View style={styles.logoContainer}>
           {/* placeholder for logo */}
@@ -18,18 +24,18 @@ export default function WelcomeScreen() {
 
           <Link href="/setup" asChild accessibilityRole="button">
             <TouchableOpacity style={styles.buttonPrimary}>
-              <Text style={styles.buttonPrimaryText}>Setup</Text>
+              <Text style={styles.buttonPrimaryText}>{t('setup')}</Text>
             </TouchableOpacity>
           </Link>
 
           <Link href="/login" asChild accessibilityRole="button">
             <TouchableOpacity style={styles.buttonSecondary}>
-              <Text style={styles.buttonSecondaryText}>Log in from another device</Text>
+              <Text style={styles.buttonSecondaryText}>{t('loginFromDevice')}</Text>
             </TouchableOpacity>
           </Link>
 
           <Link href="/register" style={styles.textLink}>
-            Create account
+            {t('createAccount')}
           </Link>
         </View>
 
