@@ -109,6 +109,13 @@ const translations: Record<Language, Record<string, string>> = {
     loading: 'Lädt...',
     error: 'Fehler',
     success: 'Erfolg',
+    
+    scanQRCode: 'QR-Code scannen',
+    qrScanned: 'QR-Code gescannt',
+    scannedData: 'Gescannte Daten',
+    scanAgain: 'Erneut scannen',
+    noCameraPermission: 'Keine Kameraberechtigung',
+    cameraPermissionRequired: 'Kamerazugriff ist erforderlich, um QR-Codes zu scannen',
   },
   en: {
     dashboard: 'Dashboard',
@@ -158,5 +165,12 @@ const translations: Record<Language, Record<string, string>> = {
     loading: 'Loading...',
     error: 'Error',
     success: 'Success',
+    
+    scanQRCode: 'Scan QR Code',
+    qrScanned: 'QR Code Scanned',
+    scannedData: 'Scanned Data',
+    scanAgain: 'Scan Again',
+    noCameraPermission: 'No Camera Permission',
+    cameraPermissionRequired: 'Camera access is required to scan QR codes',
   }
 };
