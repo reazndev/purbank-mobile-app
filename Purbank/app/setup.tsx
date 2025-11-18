@@ -80,6 +80,15 @@ export default function SetupScreen() {
             <FontAwesome5 name="camera-slash" size={60} color={PurbankColors.accentDark} style={styles.errorIcon} />
             <Text style={styles.mainText}>{t('noCameraPermission')}</Text>
             <Text style={styles.descriptionText}>{t('cameraPermissionRequired')}</Text>
+            
+            <TouchableOpacity 
+              style={styles.openSettingsButton}
+              onPress={() => Linking.openSettings()}
+              accessibilityLabel={t('openSettings')}
+              accessibilityRole="button"
+            >
+              <Text style={styles.openSettingsButtonText}>{t('openSettings')}</Text>
+            </TouchableOpacity>
           </View>
 
           <TouchableOpacity 
@@ -187,6 +196,7 @@ const styles = StyleSheet.create({
   loadingText: {
     fontFamily: 'SpecialGothic-Regular',
     fontSize: 18,
+    marginTop: 20,
     color: PurbankColors.black,
   },
   errorIcon: {
@@ -267,5 +277,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
+  },
+  openSettingsButton: {
+    backgroundColor: PurbankColors.black,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    marginTop: 30,
+  },
+  openSettingsButtonText: {
+    color: PurbankColors.white,
+    fontSize: 16,
+    fontFamily: 'SpecialGothic-Medium',
+    textAlign: 'center',
   },
 });
