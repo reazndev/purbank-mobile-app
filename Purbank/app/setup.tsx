@@ -110,24 +110,25 @@ export default function SetupScreen() {
         </View>
 
         <View style={styles.contentContainer}>
-          <View style={styles.cameraContainer}>
+            <View style={styles.cameraContainer} accessible={true} accessibilityLabel={t('qrCodeScanner')} accessibilityHint={t('pointCameraAtQRCode')}>
             <CameraView
               style={styles.camera}
               facing="back"
               onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
               barcodeScannerSettings={{
-                barcodeTypes: ['qr'],
+              barcodeTypes: ['qr'],
               }}
+              accessible={false}
             />
-            <View style={styles.scannerOverlay}>
+            <View style={styles.scannerOverlay} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants">
               <View style={styles.scannerFrame}>
-                <View style={[styles.corner, styles.topLeft]} />
-                <View style={[styles.corner, styles.topRight]} />
-                <View style={[styles.corner, styles.bottomLeft]} />
-                <View style={[styles.corner, styles.bottomRight]} />
+              <View style={[styles.corner, styles.topLeft]} />
+              <View style={[styles.corner, styles.topRight]} />
+              <View style={[styles.corner, styles.bottomLeft]} />
+              <View style={[styles.corner, styles.bottomRight]} />
               </View>
             </View>
-          </View>
+            </View>
         </View>
 
         {/* Footer */}
