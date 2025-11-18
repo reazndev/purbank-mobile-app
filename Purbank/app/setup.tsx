@@ -18,8 +18,13 @@ export default function SetupScreen() {
   }, []);
 
   const getCameraPermissions = async () => {
-    const { status } = await Camera.requestCameraPermissionsAsync();
-    setHasPermission(status === 'granted');
+    try {
+      const { status } = await Camera.requestCameraPermissionsAsync();
+      setHasPermission(status === 'granted');
+    } catch (error) {
+      console.error('Error requesting camera permissions:', error);
+      setHasPermission(false);
+    }
   };
 
   const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
@@ -131,7 +136,6 @@ export default function SetupScreen() {
             </View>
         </View>
 
-        {/* Footer */}
         <TouchableOpacity 
           style={styles.footerIcon} 
           onPress={() => Linking.openURL('https://purbank.ch/support').catch(err => console.error('Failed to open URL:', err))}
