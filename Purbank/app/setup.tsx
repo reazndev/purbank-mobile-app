@@ -111,7 +111,7 @@ export default function SetupScreen() {
         <LanguageToggle position="top-right" />
 
         <View style={styles.headerContainer}>
-          <Text style={styles.headerTitle}>{t('scanQRCode')}</Text>
+          <Text style={styles.headerTitle} accessibilityRole="header">{t('scanQRCode')}</Text>
         </View>
 
         <View style={styles.contentContainer}>
