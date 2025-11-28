@@ -1,7 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { Platform } from 'react-native';
-import { generateKeyPairFallback } from './rsaFallback';
 
 export interface BiometricCapabilities {
   isAvailable: boolean;
@@ -188,26 +187,22 @@ export const generateAndStoreKeyPair = async (
     
     let keyPair: { public: string; private: string } | null = null;
     
-    try {
-      const { RSA } = require('react-native-rsa-native');
-      console.log('RSA imported:', typeof RSA);
+    const { RSA } = require('react-native-rsa-native');
+    console.log('RSA imported:', typeof RSA);
 
-      if (RSA && typeof RSA.generateKeys === 'function') {
-        console.log('Using native RSA.generateKeys(2048)...');
-        keyPair = await RSA.generateKeys(2048);
-        console.log('Native RSA key pair generated');
-      }
-    } catch (error) {
-      console.warn('Native RSA not available:', error);
+    if (!RSA || typeof RSA.generateKeys !== 'function') {
+      throw new Error(
+        'react-native-rsa-native is not properly installed or configured. ' +
+        'RSA key generation is required for secure authentication.'
+      );
     }
+
+    console.log('Using native RSA.generateKeys(2048)...');
+    keyPair = await RSA.generateKeys(2048);
+    console.log('Native RSA key pair generated successfully');
     
     if (!keyPair) {
-      console.log('Using fallback key generation...');
-      const fallbackKeys = await generateKeyPairFallback();
-      keyPair = {
-        public: fallbackKeys.publicKey,
-        private: fallbackKeys.privateKey,
-      };
+      throw new Error('RSA key generation failed: No key pair was generated');
     }
     
     console.log('RSA key pair generated');
