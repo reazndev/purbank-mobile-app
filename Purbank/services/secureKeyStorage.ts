@@ -170,9 +170,7 @@ export const deletePrivateKey = async (
 export const hasPrivateKey = async (contractNumber: string): Promise<boolean> => {
   try {
     const keyName = `purbank_private_key_${contractNumber}`;
-    const result = await SecureStore.getItemAsync(keyName, {
-      requireAuthentication: false,
-    });
+    const result = await SecureStore.getItemAsync(keyName);
     return result !== null;
   } catch (error) {
     console.error('Error checking private key existence:', error);
