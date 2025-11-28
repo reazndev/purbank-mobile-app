@@ -48,8 +48,6 @@ export default function EmailVerificationScreen() {
         emailCode,
       });
 
-      console.log('📧 Verify response:', response);
-
       if (response.success && response.completeToken) {
         setShowProcessing(true);
         

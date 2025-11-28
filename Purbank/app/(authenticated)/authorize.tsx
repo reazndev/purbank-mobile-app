@@ -7,7 +7,7 @@ import { PurbankColors } from '@/constants/theme';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LanguageToggle from '@/components/LanguageToggle';
 
-export default function SetupScreen() {
+export default function AuthorizeScreen() {
   const router = useRouter();
   const { t } = useLanguage();
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);

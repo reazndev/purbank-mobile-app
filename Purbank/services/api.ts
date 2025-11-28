@@ -73,7 +73,7 @@ export const api = {
   },
 
   async verifyEmail(data: VerifyEmailRequest): Promise<VerifyEmailResponse> {
-    console.log('API: Verify Email', { token: data.emailVerifyToken.substring(0, 10) + '...', code: data.emailCode });
+    console.log('API: Verify Email', { token: data.emailVerifyToken.substring(0, 10) + '...' });
     
     try {
       const response = await fetch(`${API_BASE_URL}/mobile/registrations/verify`, {
@@ -112,7 +112,7 @@ export const api = {
     console.log('API: Resend Email', { token: data.emailVerifyToken.substring(0, 10) + '...' });
     
     try {
-      const response = await fetch(`${API_BASE_URL}/mobile/registration/resend`, {
+      const response = await fetch(`${API_BASE_URL}/mobile/registrations/resend`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

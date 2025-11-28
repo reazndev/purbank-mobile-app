@@ -10,11 +10,11 @@ export default function RegistrationStartScreen() {
   const router = useRouter();
   const { t } = useLanguage();
   const [vertragsnummer, setVertragsnummer] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading] = useState(false);
 
   const isFormValid = vertragsnummer.trim().length > 0;
 
-const handleContinue = () => {
+  const handleContinue = () => {
     if (!isFormValid) return;
 
     router.push({

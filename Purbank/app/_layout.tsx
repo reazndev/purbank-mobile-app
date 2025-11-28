@@ -47,6 +47,11 @@ export default function RootLayout() {
           name="registration/verify" 
           options={{ headerShown: false }} 
         />
+
+        <Stack.Screen 
+          name="registration/complete" 
+          options={{ headerShown: false }} 
+        />
         
         <Stack.Screen 
           name="login" 
