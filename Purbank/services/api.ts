@@ -139,8 +139,7 @@ export const api = {
     console.log('API: Complete Registration', { 
       token: data.completeToken.substring(0, 10) + '...', 
       deviceName: data.deviceName,
-      publicKeyLength: data.publicKey?.length || 0,
-      publicKeyPreview: data.publicKey?.substring(0, 80) + '...'
+      publicKeyProvided: !!data.publicKey
     });
     
     try {

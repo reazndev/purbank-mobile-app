@@ -120,10 +120,12 @@ export const retrievePrivateKey = async (
 
     const keyName = `purbank_private_key_${contractNumber}`;
 
-    const privateKey = await SecureStore.getItemAsync(keyName, {
-      requireAuthentication: true,
-      authenticationPrompt: reason,
-    });
+    const privateKey = Platform.OS === 'ios'
+      ? await SecureStore.getItemAsync(keyName, {
+          requireAuthentication: true,
+          authenticationPrompt: reason,
+        })
+      : await SecureStore.getItemAsync(keyName);
 
     if (privateKey) {
       console.log('Private key retrieved from', Platform.OS === 'ios' ? 'Keychain' : 'Keystore');
@@ -214,7 +216,7 @@ export const generateAndStoreKeyPair = async (
       throw new Error('Generated key pair is incomplete');
     }
 
-    console.log('Public key preview:', keyPair.public.substring(0, 100) + '...');
+    console.log('Public key generated successfully');
 
     console.log('Requesting biometric authentication to store private key...');
     const stored = await storePrivateKey(contractNumber, keyPair.private, true);
