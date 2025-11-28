@@ -34,7 +34,12 @@ export default function RootLayout() {
         />
         
         <Stack.Screen 
-          name="setup" 
+          name="registration/start" 
+          options={{ headerShown: false }} 
+        />
+
+        <Stack.Screen 
+          name="registration/code" 
           options={{ headerShown: false }} 
         />
         

@@ -22,7 +22,7 @@ export default function WelcomeScreen() {
 
         <View style={styles.actionContainer}>
 
-          <Link href="/setup" asChild accessibilityRole="button">
+          <Link href="/registration/start" asChild accessibilityRole="button">
             <TouchableOpacity style={styles.buttonPrimary}>
               <Text style={styles.buttonPrimaryText}>{t('setup')}</Text>
             </TouchableOpacity>
