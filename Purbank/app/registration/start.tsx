@@ -14,20 +14,14 @@ export default function RegistrationStartScreen() {
 
   const isFormValid = vertragsnummer.trim().length > 0;
 
-  const handleContinue = async () => {
+const handleContinue = () => {
     if (!isFormValid) return;
 
-    setIsLoading(true);
-    // TODO: Implement API call
-    // For now, just simulate delay and navigate to code screen
-    setTimeout(() => {
-      setIsLoading(false);
-      router.push({
+    router.push({
         pathname: '/registration/code',
         params: { vertragsnummer }
-      });
-    }, 500);
-  };
+        });
+    };
 
   return (
     <SafeAreaView style={styles.safeArea}>

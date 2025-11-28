@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { PurbankColors } from '../../constants/theme';
 import { useLanguage } from '../../contexts/LanguageContext';
 import LanguageToggle from '../../components/LanguageToggle';
-import { mockApi } from '../../services/mockApi';
+import { api } from '../../services/api';
 
 export default function RegistrationCodeScreen() {
   const router = useRouter();
@@ -22,13 +22,12 @@ export default function RegistrationCodeScreen() {
     setIsLoading(true);
     
     try {
-      const response = await mockApi.registrationStart({
+      const response = await api.registrationStart({
         vertragsnummer,
         registrationCode,
       });
 
       if (response.success) {
-        // Navigate to email verification with token
         router.push({
           pathname: '/registration/verify',
           params: { 
@@ -75,11 +74,10 @@ export default function RegistrationCodeScreen() {
                 style={styles.input}
                 value={registrationCode}
                 onChangeText={(text) => {
-                  // Only allow alphanumeric and max 10 characters
                   const cleaned = text.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10);
-                  setRegistrationCode(cleaned.toUpperCase());
+                  setRegistrationCode(cleaned);
                 }}
-                autoCapitalize="characters"
+                autoCapitalize="none"
                 autoCorrect={false}
                 maxLength={10}
                 editable={!isLoading}

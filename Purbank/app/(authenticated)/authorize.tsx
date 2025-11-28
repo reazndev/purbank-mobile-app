@@ -1,13 +1,11 @@
-<<<<<<< Updated upstream:Purbank/app/setup.tsx
-=======
 import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, Alert, Linking } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { CameraView, Camera } from 'expo-camera';
 import { PurbankColors } from '@/constants/theme';
-import { useLanguage } from '../../contexts/LanguageContext';
-import LanguageToggle from '../../components/LanguageToggle';
+import { useLanguage } from '@/contexts/LanguageContext';
+import LanguageToggle from '@/components/LanguageToggle';
 
 export default function SetupScreen() {
   const router = useRouter();
@@ -293,4 +291,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
->>>>>>> Stashed changes:Purbank/app/(authenticated)/authorize.tsx
