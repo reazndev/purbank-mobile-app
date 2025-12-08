@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://172.18.187.16:8080/api/v1';
+const API_BASE_URL = 'http://10.207.68.129:8080/api/v1';
 
 export interface RegistrationStartRequest {
   vertragsnummer: string;

@@ -27,41 +27,16 @@ export default function RootLayout() {
 
   return (
     <LanguageProvider>
-      <Stack>
-        <Stack.Screen 
-          name="index" 
-          options={{ headerShown: false }} 
-        />
-        
-        <Stack.Screen 
-          name="registration/start" 
-          options={{ headerShown: false }} 
-        />
-
-        <Stack.Screen 
-          name="registration/code" 
-          options={{ headerShown: false }} 
-        />
-
-        <Stack.Screen 
-          name="registration/verify" 
-          options={{ headerShown: false }} 
-        />
-
-        <Stack.Screen 
-          name="registration/complete" 
-          options={{ headerShown: false }} 
-        />
-        
-        <Stack.Screen 
-          name="login" 
-          options={{ headerShown: false }} 
-        />
-        
-        <Stack.Screen 
-          name="register" 
-          options={{ headerShown: false }} 
-        />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
+        <Stack.Screen name="registration" />
+        <Stack.Screen name="(authenticated)" />
       </Stack>
     </LanguageProvider>
   );

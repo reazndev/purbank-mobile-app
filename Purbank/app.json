@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Purbank",
-    "slug": "Purbank",
+    "slug": "purbank",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -45,6 +45,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "ba46460a-edae-4e1e-9f53-6927076efdc5"
+      }
+    },
+    "owner": "milan.jpg"
   }
 }
