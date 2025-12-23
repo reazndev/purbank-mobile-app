@@ -27,7 +27,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setLanguageState(savedLanguage);
       }
     } catch (error) {
-      console.error('Error loading language preference:', error);
+      // Error loading language preference
     }
   };
 
@@ -36,7 +36,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
       setLanguageState(lang);
     } catch (error) {
-      console.error('Error saving language preference:', error);
+      // Error saving language preference
     }
   };
 
@@ -166,6 +166,47 @@ const translations: Record<Language, Record<string, string>> = {
     loginFailed: 'Anmeldung fehlgeschlagen. Bitte überprüfen Sie Ihre Vertragsnummer.',
     contractNumberHelper: 'Geben Sie Ihre 6-10-stellige Vertragsnummer ein',
     secureEnclave: 'Geschützt durch Secure Enclave',
+    
+    login: 'Anmelden',
+    enterContractNumber: 'Bitte geben Sie Ihre Vertragsnummer ein',
+    enterContractNumberToLogin: 'Geben Sie Ihre Vertragsnummer ein, um sich bei Ihrem Konto anzumelden',
+    authorize: 'Autorisieren',
+    authorizeAction: 'Aktion autorisieren',
+    accounts: 'Konten',
+    
+    // Authorize screen
+    contractNumberNotFound: 'Vertragsnummer nicht gefunden. Bitte melden Sie sich erneut an.',
+    deviceRegistrationInvalid: 'Geräteregistrierung ungültig',
+    deviceRegistrationInvalidMessage: 'Ihre Geräteregistrierung ist veraltet oder ungültig. Bitte registrieren Sie Ihr Gerät erneut, um fortzufahren.',
+    reRegisterDevice: 'Gerät erneut registrieren',
+    deviceNotRegistered: 'Gerät nicht registriert',
+    deviceNotRegisteredMessage: 'Dieses Gerät muss zuerst bei Ihrem Konto registriert werden. Bitte schließen Sie den Geräteregistrierungsprozess vom Startbildschirm aus ab.',
+    goToSetup: 'Zum Setup',
+    rejected: 'Abgelehnt',
+    authorizationRejected: 'Autorisierung abgelehnt',
+    failedToReject: 'Fehler beim Ablehnen der Autorisierung',
+    approve: 'Genehmigen',
+    reject: 'Ablehnen',
+    ok: 'OK',
+    failedToProcessAuthorization: 'Fehler beim Verarbeiten der Autorisierungsanfrage',
+    authorizationApproved: 'Autorisierung erfolgreich genehmigt',
+    failedToApprove: 'Fehler beim Genehmigen der Autorisierung',
+    missingRequiredData: 'Erforderliche Daten fehlen',
+    
+    // Authorization details
+    actionType: 'Aktionstyp',
+    ipAddress: 'IP-Adresse',
+    ipLocation: 'Standort',
+    amount: 'Betrag',
+    currency: 'Währung',
+    recipient: 'Empfänger',
+    message: 'Nachricht',
+    note: 'Notiz',
+    executionDate: 'Ausführungsdatum',
+    description: 'Beschreibung',
+    authorizationRequest: 'Autorisierungsanfrage',
+    deviceId: 'Geräte-ID',
+    requestedAt: 'Angefordert am',
   },
   en: {
     dashboard: 'Dashboard',
@@ -272,5 +313,46 @@ const translations: Record<Language, Record<string, string>> = {
     loginFailed: 'Login failed. Please check your contract number.',
     contractNumberHelper: 'Enter your 6-10 digit contract number',
     secureEnclave: 'Protected by Secure Enclave',
+    
+    login: 'Login',
+    enterContractNumber: 'Please enter your contract number',
+    enterContractNumberToLogin: 'Enter your contract number to log in to your account',
+    authorize: 'Authorize',
+    authorizeAction: 'Authorize action',
+    accounts: 'Accounts',
+    
+    // Authorize screen
+    contractNumberNotFound: 'Contract number not found. Please log in again.',
+    deviceRegistrationInvalid: 'Device Registration Invalid',
+    deviceRegistrationInvalidMessage: 'Your device registration is outdated or invalid. Please re-register your device to continue.',
+    reRegisterDevice: 'Re-register Device',
+    deviceNotRegistered: 'Device Not Registered',
+    deviceNotRegisteredMessage: 'This device needs to be registered with your account first. Please complete the device registration process from the home screen.',
+    goToSetup: 'Go to Setup',
+    rejected: 'Rejected',
+    authorizationRejected: 'Authorization rejected',
+    failedToReject: 'Failed to reject authorization',
+    approve: 'Approve',
+    reject: 'Reject',
+    ok: 'OK',
+    failedToProcessAuthorization: 'Failed to process authorization request',
+    authorizationApproved: 'Authorization approved successfully',
+    failedToApprove: 'Failed to approve authorization',
+    missingRequiredData: 'Missing required data',
+    
+    // Authorization details
+    actionType: 'Action Type',
+    ipAddress: 'IP Address',
+    ipLocation: 'Location',
+    amount: 'Amount',
+    currency: 'Currency',
+    recipient: 'Recipient',
+    message: 'Message',
+    note: 'Note',
+    executionDate: 'Execution Date',
+    description: 'Description',
+    authorizationRequest: 'Authorization Request',
+    deviceId: 'Device ID',
+    requestedAt: 'Requested At',
   }
 };

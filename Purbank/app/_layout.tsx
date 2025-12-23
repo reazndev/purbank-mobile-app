@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LanguageProvider } from '../contexts/LanguageContext';
 
 SplashScreen.preventAutoHideAsync();
@@ -14,9 +15,6 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
-      if (fontError) {
-        console.error('Font loading error:', fontError);
-      }
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, fontError]);
@@ -26,18 +24,20 @@ export default function RootLayout() {
   }
 
   return (
-    <LanguageProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="login" />
-        <Stack.Screen name="register" />
-        <Stack.Screen name="registration" />
-        <Stack.Screen name="(authenticated)" />
-      </Stack>
-    </LanguageProvider>
+    <SafeAreaProvider>
+      <LanguageProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="login" />
+          <Stack.Screen name="register" />
+          <Stack.Screen name="registration" />
+          <Stack.Screen name="dashboard" />
+        </Stack>
+      </LanguageProvider>
+    </SafeAreaProvider>
   );
 }

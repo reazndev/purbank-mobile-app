@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://10.207.68.129:8080/api/v1';
+const API_BASE_URL = 'http://192.168.178.112:8080/api/v1'; // need to change this later to purbank/api 
 
 export interface RegistrationStartRequest {
   vertragsnummer: string;
@@ -45,8 +45,6 @@ export interface CompleteRegistrationResponse {
 
 export const api = {
   async registrationStart(data: RegistrationStartRequest): Promise<RegistrationStartResponse> {
-    console.log('API: Registration Start', { contractNumber: data.vertragsnummer });
-    
     try {
       const response = await fetch(`${API_BASE_URL}/mobile/registrations/start`, {
         method: 'POST',
@@ -60,21 +58,17 @@ export const api = {
       });
 
       const result = await response.json();
-      console.log('API Response:', result);
       
       return {
         success: true,
         emailVerifyToken: result.emailVerifyToken || result.token || result.data?.emailVerifyToken,
       };
     } catch (error) {
-      console.error('API Error:', error);
       throw error;
     }
   },
 
   async verifyEmail(data: VerifyEmailRequest): Promise<VerifyEmailResponse> {
-    console.log('API: Verify Email', { token: data.emailVerifyToken.substring(0, 10) + '...' });
-    
     try {
       const response = await fetch(`${API_BASE_URL}/mobile/registrations/verify`, {
         method: 'POST',
@@ -88,7 +82,6 @@ export const api = {
       });
 
       const result = await response.json();
-      console.log('API Response:', result);
       
       if (response.ok || result.success || result.completeToken) {
         return {
@@ -103,14 +96,11 @@ export const api = {
         };
       }
     } catch (error) {
-      console.error('API Error:', error);
       throw error;
     }
   },
 
   async resendEmail(data: ResendEmailRequest): Promise<ResendEmailResponse> {
-    console.log('API: Resend Email', { token: data.emailVerifyToken.substring(0, 10) + '...' });
-    
     try {
       const response = await fetch(`${API_BASE_URL}/mobile/registrations/resend`, {
         method: 'POST',
@@ -123,34 +113,23 @@ export const api = {
       });
 
       const result = await response.json();
-      console.log('API Response:', result);
       
       return {
         success: result.success || response.ok,
         message: result.message || 'Email sent',
       };
     } catch (error) {
-      console.error('API Error:', error);
       throw error;
     }
   },
 
   async completeRegistration(data: CompleteRegistrationRequest): Promise<CompleteRegistrationResponse> {
-    console.log('API: Complete Registration', { 
-      token: data.completeToken.substring(0, 10) + '...', 
-      deviceName: data.deviceName,
-      publicKeyProvided: !!data.publicKey
-    });
-    
     try {
       const requestBody = {
         completeToken: data.completeToken,
         publicKey: data.publicKey,
         deviceName: data.deviceName,
       };
-      
-      console.log('Sending request to:', `${API_BASE_URL}/mobile/registrations/complete`);
-      console.log('Request body keys:', Object.keys(requestBody));
       
       const response = await fetch(`${API_BASE_URL}/mobile/registrations/complete`, {
         method: 'POST',
@@ -160,9 +139,7 @@ export const api = {
         body: JSON.stringify(requestBody),
       });
 
-      console.log('Response status:', response.status, response.statusText);
       const result = await response.json();
-      console.log('API Response:', result);
       
       return {
         success: result.success || response.ok,
@@ -170,7 +147,109 @@ export const api = {
         userId: result.userId || result.data?.userId,
       };
     } catch (error) {
-      console.error('API Error:', error);
+      throw error;
+    }
+  },
+
+  async requestAuthorization(signedMessage: string): Promise<any> {
+    try {
+      const requestBody = {
+        signedMobileVerify: signedMessage,
+      };
+      
+      const response = await fetch(`${API_BASE_URL}/mobile/approve/request`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      if (!response.ok) {
+        const text = await response.text();
+        let errorMessage = text || 'No error message';
+        
+        // Provide helpful message for common errors
+        if (response.status === 403) {
+          errorMessage = 'Authorization failed. Please complete device registration first by going to Setup.';
+        }
+        
+        throw new Error(`Server error (${response.status}): ${errorMessage}`);
+      }
+
+      const text = await response.text();
+      if (!text) return {};
+      
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        // If it's not JSON, return it as a description if it's a string
+        return { description: text };
+      }
+    } catch (error) {
+      if (error instanceof SyntaxError) {
+        throw new Error('Invalid response from server (not JSON)');
+      }
+      throw error;
+    }
+  },
+
+  async approveAuthorization(signedMessage: string): Promise<any> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/mobile/approve/approve`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          signedMobileVerify: signedMessage,
+        }),
+      });
+
+      const text = await response.text();
+
+      if (!response.ok) {
+        throw new Error(`Server error (${response.status}): ${text}`);
+      }
+
+      if (!text) return { success: true };
+      
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { success: true, message: text };
+      }
+    } catch (error) {
+      throw error;
+    }
+  },
+
+  async rejectAuthorization(signedMessage: string): Promise<any> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/mobile/approve/reject`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          signedMobileVerify: signedMessage,
+        }),
+      });
+
+      const text = await response.text();
+
+      if (!response.ok) {
+        throw new Error(`Server error (${response.status}): ${text}`);
+      }
+
+      if (!text) return { success: true };
+      
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { success: true, message: text };
+      }
+    } catch (error) {
       throw error;
     }
   },

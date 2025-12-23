@@ -1,4 +1,5 @@
-import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, Linking } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, Linking, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { PurbankColors } from '../constants/theme';
@@ -21,7 +22,12 @@ export default function RegisterScreen() {
 
         {/* add logo */}
         <View style={styles.headerContainer}>
-          <FontAwesome5 name="university" size={30} color={PurbankColors.black} style={styles.headerIcon} accessibilityLabel="Purbank logo"/>
+          <Image 
+            source={require('../assets/images/logo-colored.png')} 
+            style={[styles.headerIcon, { width: 30, height: 30 }]} 
+            resizeMode="contain"
+            accessibilityLabel="Purbank logo"
+          />
           <Text style={styles.headerBrandName}>Purbank</Text>
         </View>
 
@@ -37,7 +43,7 @@ export default function RegisterScreen() {
           </Text>
         </View>
 
-        <TouchableOpacity style={styles.footerIcon} onPress={() => Linking.openURL('https://purbank.ch/support').catch(err => console.error('Failed to open URL:', err))} accessibilityLabel="Support button" accessibilityRole="button">
+        <TouchableOpacity style={styles.footerIcon} onPress={() => Linking.openURL('https://purbank.ch/support').catch(() => {})} accessibilityLabel="Support button" accessibilityRole="button">
           <FontAwesome5 name="headset" size={24} color={PurbankColors.accentDark} />
         </TouchableOpacity>
 

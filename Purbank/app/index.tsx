@@ -1,12 +1,44 @@
-import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
-import { Link } from 'expo-router';
+import { StyleSheet, View, Text, TouchableOpacity, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link, useRouter } from 'expo-router';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
 import { PurbankColors } from '@/constants/theme';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LanguageToggle from '@/components/LanguageToggle';
+import { getSecureItem } from '../services/secureAsyncStorage';
 
 export default function WelcomeScreen() {
   const { t } = useLanguage();
+  const router = useRouter();
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  
+  useEffect(() => {
+    checkExistingLogin();
+  }, []);
+
+  const checkExistingLogin = async () => {
+    try {
+      const contractNumber = await getSecureItem('contractNumber');
+      if (contractNumber) {
+        router.replace('/dashboard');
+        return;
+      }
+    } catch (error) {
+    } finally {
+      setIsCheckingAuth(false);
+    }
+  };
+
+  if (isCheckingAuth) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.container}>
+          <Text style={styles.brandName}>Purbank</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
   
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -15,8 +47,12 @@ export default function WelcomeScreen() {
         <LanguageToggle position="top-right" />
         
         <View style={styles.logoContainer}>
-          {/* placeholder for logo */}
-          <FontAwesome5 name="university" size={100} color={PurbankColors.black} accessibilityLabel="Purbank logo" />
+          <Image 
+            source={require('../assets/images/logo-colored.png')} 
+            style={{ width: 100, height: 100 }} 
+            resizeMode="contain"
+            accessibilityLabel="Purbank logo"
+          />
           <Text style={styles.brandName}>Purbank</Text>
         </View>
 

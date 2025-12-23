@@ -1,4 +1,5 @@
-import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, TextInput, Linking, Alert, ActivityIndicator, Animated } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, TextInput, Linking, Alert, ActivityIndicator, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState, useEffect, useRef } from 'react';
@@ -98,7 +99,6 @@ export default function EmailVerificationScreen() {
         }
       }
     } catch (error) {
-      console.error('Email verification error:', error);
       setIsLoading(false);
       Alert.alert(t('error'), t('networkError'));
     }
@@ -123,7 +123,6 @@ export default function EmailVerificationScreen() {
         Alert.alert(t('error'), response.message || t('resendFailed'));
       }
     } catch (error) {
-      console.error('Resend email error:', error);
       Alert.alert(t('error'), t('networkError'));
     } finally {
       setIsLoading(false);
@@ -222,7 +221,7 @@ export default function EmailVerificationScreen() {
 
         <TouchableOpacity 
           style={styles.footerIcon} 
-          onPress={() => Linking.openURL('https://purbank.ch/support').catch(err => console.error('Failed to open URL:', err))}
+          onPress={() => Linking.openURL('https://purbank.ch/support').catch(() => {})}
           accessibilityLabel="Support button" 
           accessibilityRole="button"
         >

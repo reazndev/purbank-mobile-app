@@ -1,4 +1,5 @@
-import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState, useEffect } from 'react';
@@ -18,7 +19,6 @@ const getDeviceName = async (): Promise<string> => {
     const deviceName = Device.deviceName || Device.modelName || Platform.OS;
     return deviceName || 'Unknown Device';
   } catch (error) {
-    console.error('Error getting device name:', error);
     return Platform.OS === 'ios' ? 'iPhone' : 'Android Device';
   }
 };
@@ -46,10 +46,9 @@ export default function CompleteRegistrationScreen() {
       setError(null);
 
       const biometricInfo = await checkBiometricCapabilities();
-      console.log('Biometric capabilities:', JSON.stringify(biometricInfo, null, 2));
 
       if (!biometricInfo.isAvailable) {
-        console.warn('Biometric not available - continuing anyway for testing');
+        // Biometric not available - continuing anyway for testing
         // for production, uncomment this to block registration:
         // Alert.alert(
         //   t('biometricRequired'),
@@ -67,26 +66,17 @@ export default function CompleteRegistrationScreen() {
         // );
         // return;
       }
-
-      console.log('Starting key generation for contract:', vertragsnummer);
       
       const result = await generateAndStoreKeyPair(vertragsnummer || '');
       
-      console.log('Key generation result:', result);
-      
       if (!result || !result.success) {
-        console.error('Key generation failed');
         throw new Error(t('keyGenerationFailed'));
       }
-
-      console.log('Key pair generated and stored in secure enclave');
-      console.log('Public key to upload (length):', result.publicKey.length);
 
       setIsGenerating(false);
       setIsUploading(true);
 
       const deviceName = await getDeviceName();
-      console.log('Device name:', deviceName);
       
       console.log('Uploading public key to server...');
       const response = await api.completeRegistration({

@@ -1,4 +1,5 @@
-import { StyleSheet, View, Text, SafeAreaView, TouchableOpacity, TextInput, Linking, Alert } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, TextInput, Linking, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -39,7 +40,6 @@ export default function RegistrationCodeScreen() {
         Alert.alert(t('error'), t('registrationFailed'));
       }
     } catch (error) {
-      console.error('Registration start error:', error);
       Alert.alert(t('error'), t('networkError'));
     } finally {
       setIsLoading(false);
@@ -106,7 +106,7 @@ export default function RegistrationCodeScreen() {
 
         <TouchableOpacity 
           style={styles.footerIcon} 
-          onPress={() => Linking.openURL('https://purbank.ch/support').catch(err => console.error('Failed to open URL:', err))}
+          onPress={() => Linking.openURL('https://purbank.ch/support').catch(() => {})}
           accessibilityLabel="Support button" 
           accessibilityRole="button"
         >
