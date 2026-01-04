@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://192.168.178.112:8080/api/v1'; // need to change this later to purbank/api 
+const API_BASE_URL = 'https://ebanking.purbank.ch/api';
 
 export interface RegistrationStartRequest {
   vertragsnummer: string;
