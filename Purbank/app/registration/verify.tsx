@@ -155,7 +155,7 @@ export default function EmailVerificationScreen() {
           accessibilityLabel="Cancel registration" 
           accessibilityRole="button"
         >
-          <Text style={styles.cancelButtonText}>{t('cancel')}</Text>
+          <FontAwesome5 name="times" size={24} color={PurbankColors.black} />
         </TouchableOpacity>
 
         <LanguageToggle position="top-right" />
@@ -273,17 +273,10 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     position: 'absolute',
-    top: 69,
+    top: 59,
     left: 28,
     zIndex: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-  },
-  cancelButtonText: {
-    fontFamily: 'SpecialGothic-Medium',
-    fontSize: 16,
-    color: PurbankColors.black,
-    textTransform: 'uppercase',
+    padding: 8,
   },
   headerContainer: {
     alignItems: 'center',

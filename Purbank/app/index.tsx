@@ -81,13 +81,15 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+    paddingTop: 10,
   },
   logoContainer: {
     alignItems: 'center',
-    marginTop: 60,
+    marginTop: 20,
   },
   brandName: {
     fontSize: 32,

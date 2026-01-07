@@ -97,7 +97,9 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+    paddingTop: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
   },
@@ -109,7 +111,7 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     alignItems: 'center',
-    marginTop: 40,
+    marginTop: 20,
   },
   headerTitle: {
     fontFamily: 'SpecialGothic-Medium',
