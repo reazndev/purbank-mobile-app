@@ -9,6 +9,7 @@ import LanguageToggle from '../../components/LanguageToggle';
 import { api } from '../../services/api';
 import * as Device from 'expo-device';
 import { Platform } from 'react-native';
+import { setSecureItem } from '../../services/secureAsyncStorage';
 import { 
   generateAndStoreKeyPair, 
   checkBiometricCapabilities 
@@ -92,8 +93,13 @@ export default function CompleteRegistrationScreen() {
         setSuccess(true);
         setIsUploading(false);
 
+        if (vertragsnummer) {
+          await setSecureItem('contractNumber', vertragsnummer);
+          await setSecureItem('isLoggedIn', 'true');
+        }
+
         setTimeout(() => {
-          router.replace('/login');
+          router.replace('/dashboard');
         }, 2000);
       } else {
         throw new Error(response.message || t('registrationFailed'));

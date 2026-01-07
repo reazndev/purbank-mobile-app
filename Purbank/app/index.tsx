@@ -64,12 +64,6 @@ export default function WelcomeScreen() {
             </TouchableOpacity>
           </Link>
 
-          <Link href="/login" asChild accessibilityRole="button">
-            <TouchableOpacity style={styles.buttonSecondary}>
-              <Text style={styles.buttonSecondaryText}>{t('loginFromDevice')}</Text>
-            </TouchableOpacity>
-          </Link>
-
           <Link href="/register" style={styles.textLink}>
             {t('createAccount')}
           </Link>

@@ -76,7 +76,7 @@ const translations: Record<Language, Record<string, string>> = {
     save: 'Speichern',
     
     setup: 'Einrichten',
-    loginFromDevice: 'Von einem anderen Gerät anmelden',
+    loginFromDevice: 'Anmelden mit Kontonummer',
     createAccount: 'Konto eröffnen',
     
     loginTitle: 'Login',
@@ -148,7 +148,7 @@ const translations: Record<Language, Record<string, string>> = {
     uploadingKey: 'Öffentlicher Schlüssel wird hochgeladen...',
     uploadingKeyMessage: 'Bitte warten Sie, während wir Ihre Registrierung abschließen',
     registrationComplete: 'Registrierung abgeschlossen',
-    registrationCompleteMessage: 'Sie werden zum Login weitergeleitet',
+    registrationCompleteMessage: 'Sie werden zum Dashboard weitergeleitet',
     retry: 'Erneut versuchen',
     pleaseWait: 'Bitte warten...',
     verificationSuccess: 'Verifizierung erfolgreich',
@@ -223,7 +223,7 @@ const translations: Record<Language, Record<string, string>> = {
     save: 'Save',
     
     setup: 'Setup',
-    loginFromDevice: 'Log in from another device',
+    loginFromDevice: 'Login with contract number',
     createAccount: 'Create account',
     
     loginTitle: 'Login',
@@ -295,7 +295,7 @@ const translations: Record<Language, Record<string, string>> = {
     uploadingKey: 'Uploading public key...',
     uploadingKeyMessage: 'Please wait while we complete your registration',
     registrationComplete: 'Registration Complete',
-    registrationCompleteMessage: 'You will be redirected to login',
+    registrationCompleteMessage: 'You will be redirected to the dashboard',
     retry: 'Retry',
     pleaseWait: 'Please wait...',
     verificationSuccess: 'Verification Successful',

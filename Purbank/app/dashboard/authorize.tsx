@@ -109,7 +109,7 @@ export default function AuthorizeScreen() {
       Alert.alert(
         t('error'),
         t('contractNumberNotFound'),
-        [{ text: t('ok'), onPress: () => router.replace('/login') }]
+        [{ text: t('ok'), onPress: () => router.replace('/') }]
       );
       setIsProcessing(false);
       return;
