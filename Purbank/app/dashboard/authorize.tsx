@@ -350,6 +350,27 @@ export default function AuthorizeScreen() {
                 </>
               )}
 
+              {authDetails.contractNumber && (
+                <>
+                  <Text style={styles.detailLabel}>{t('contractNumber')}:</Text>
+                  <Text style={styles.detailValue}>{authDetails.contractNumber}</Text>
+                </>
+              )}
+
+              {authDetails.memberContractNumber && (
+                <>
+                  <Text style={styles.detailLabel}>{t('memberContractNumber')}:</Text>
+                  <Text style={styles.detailValue}>{authDetails.memberContractNumber}</Text>
+                </>
+              )}
+
+              {(authDetails.role || authDetails.memberRole) && (
+                <>
+                  <Text style={styles.detailLabel}>{t('role')}:</Text>
+                  <Text style={styles.detailValue}>{authDetails.role || authDetails.memberRole}</Text>
+                </>
+              )}
+
               {authDetails.timestamp && (
                 <>
                   <Text style={styles.detailLabel}>{t('requestedAt')}:</Text>
