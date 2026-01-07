@@ -519,19 +519,21 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+    paddingTop: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   backButton: {
     position: 'absolute',
-    top: 69,
+    top: 59, // Adjusted to match new padding/layout
     left: 28,
     zIndex: 10,
   },
   headerContainer: {
     alignItems: 'center',
-    marginTop: 40,
+    marginTop: 0,
     marginBottom: 20,
   },
   headerTitle: {
