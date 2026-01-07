@@ -2,15 +2,15 @@
   "expo": {
     "name": "Purbank",
     "slug": "purbank",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/logo-colored.png",
     "scheme": "purbank",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.Purbank"
+      "bundleIdentifier": "ch.purbank.mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +21,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.Purbank"
+      "package": "ch.purbank.mobile"
     },
     "web": {
       "output": "static",
@@ -50,9 +50,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "ba46460a-edae-4e1e-9f53-6927076efdc5"
+        "projectId": "e6ed5fcd-d1b2-4af8-8a2a-9522268c8a27"
       }
     },
-    "owner": "milan.jpg"
+    "owner": "reazn999s-organization"
   }
 }
