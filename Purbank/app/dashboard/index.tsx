@@ -6,8 +6,10 @@ import { PurbankColors } from '@/constants/theme';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LanguageToggle from '@/components/LanguageToggle';
 import { removeSecureItem } from '../../services/secureAsyncStorage';
+import { usePreventBack } from '../../hooks/usePreventBack';
 
 export default function DashboardScreen() {
+  usePreventBack();
   const router = useRouter();
   const { t } = useLanguage();
 
