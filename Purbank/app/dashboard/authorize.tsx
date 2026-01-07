@@ -453,14 +453,8 @@ export default function AuthorizeScreen() {
                 onPress={handleApprove}
                 disabled={isProcessing}
               >
-                {isProcessing ? (
-                  <ActivityIndicator color={PurbankColors.white} />
-                ) : (
-                  <>
-                    <FontAwesome5 name="check" size={20} color={PurbankColors.white} />
-                    <Text style={styles.approveButtonText}>{t('approve')}</Text>
-                  </>
-                )}
+                <FontAwesome5 name="check" size={20} color={PurbankColors.white} />
+                <Text style={styles.approveButtonText}>{t('approve')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -468,16 +462,16 @@ export default function AuthorizeScreen() {
                 onPress={handleReject}
                 disabled={isProcessing}
               >
-                {isProcessing ? (
-                  <ActivityIndicator color={PurbankColors.black} />
-                ) : (
-                  <>
-                    <FontAwesome5 name="times" size={20} color={PurbankColors.black} />
-                    <Text style={styles.rejectButtonText}>{t('reject')}</Text>
-                  </>
-                )}
+                <FontAwesome5 name="times" size={20} color={PurbankColors.black} />
+                <Text style={styles.rejectButtonText}>{t('reject')}</Text>
               </TouchableOpacity>
             </View>
+
+            {isProcessing && (
+              <View style={styles.processingContainer}>
+                <ActivityIndicator size="large" color={PurbankColors.black} />
+              </View>
+            )}
 
             <TouchableOpacity
               style={styles.scanAgainButton}
@@ -757,6 +751,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 40,
+  },
+  processingContainer: {
+    marginTop: 24,
+    alignItems: 'center',
   },
   warningBanner: {
     backgroundColor: '#FFF3E0',
