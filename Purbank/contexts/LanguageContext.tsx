@@ -164,7 +164,7 @@ const translations: Record<Language, Record<string, string>> = {
     biometricNotAvailable: 'Biometrische Authentifizierung ist auf diesem Gerät nicht verfügbar oder nicht eingerichtet.',
     loginSuccessful: 'Anmeldung erfolgreich',
     loginFailed: 'Anmeldung fehlgeschlagen. Bitte überprüfen Sie Ihre Vertragsnummer.',
-    contractNumberHelper: 'Geben Sie Ihre 6-10-stellige Vertragsnummer ein',
+    contractNumberHelper: 'Geben Sie Ihre 8-stellige Vertragsnummer ein',
     secureEnclave: 'Geschützt durch Secure Enclave',
     
     login: 'Anmelden',
@@ -311,7 +311,7 @@ const translations: Record<Language, Record<string, string>> = {
     biometricNotAvailable: 'Biometric authentication is not available or not set up on this device.',
     loginSuccessful: 'Login successful',
     loginFailed: 'Login failed. Please check your contract number.',
-    contractNumberHelper: 'Enter your 6-10 digit contract number',
+    contractNumberHelper: 'Enter your 8 digit contract number',
     secureEnclave: 'Protected by Secure Enclave',
     
     login: 'Login',
