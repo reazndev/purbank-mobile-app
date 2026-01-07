@@ -11,6 +11,7 @@ import { createSignedRequest, createSignedApproval, createSignedRejection } from
 import { hasPrivateKey, deletePrivateKey } from '../../services/secureKeyStorage';
 import { getSecureItem } from '../../services/secureAsyncStorage';
 import LanguageToggle from '@/components/LanguageToggle';
+import CustomAlert, { AlertButton } from '@/components/ui/CustomAlert';
 
 export default function AuthorizeScreen() {
   const router = useRouter();
@@ -23,6 +24,21 @@ export default function AuthorizeScreen() {
   const [contractNumber, setContractNumber] = useState<string | null>(null);
   const [hasRegisteredDevice, setHasRegisteredDevice] = useState<boolean | null>(null);
   const [hasBackendRegistrationIssue, setHasBackendRegistrationIssue] = useState(false);
+
+  // Custom Alert State
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertTitle, setAlertTitle] = useState('');
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertButtons, setAlertButtons] = useState<AlertButton[]>([]);
+  const [alertType, setAlertType] = useState<'alert' | 'notification'>('alert');
+
+  const showAlert = (title: string, message: string, buttons?: AlertButton[], type: 'alert' | 'notification' = 'alert') => {
+    setAlertTitle(title);
+    setAlertMessage(message);
+    setAlertButtons(buttons || [{ text: t('ok'), style: 'default' }]);
+    setAlertType(type);
+    setAlertVisible(true);
+  };
 
   useEffect(() => {
     getCameraPermissions();
@@ -106,7 +122,7 @@ export default function AuthorizeScreen() {
     setMobileVerifyCode(data);
 
     if (!contractNumber) {
-      Alert.alert(
+      showAlert(
         t('error'),
         t('contractNumberNotFound'),
         [{ text: t('ok'), onPress: () => router.replace('/') }]
@@ -148,14 +164,14 @@ export default function AuthorizeScreen() {
         ];
       }
       
-      Alert.alert(errorTitle, errorMessage, errorButtons);
+      showAlert(errorTitle, errorMessage, errorButtons);
       setIsProcessing(false);
     }
   };
 
   const handleApprove = async () => {
     if (!contractNumber || !mobileVerifyCode) {
-      Alert.alert(t('error'), t('missingRequiredData'));
+      showAlert(t('error'), t('missingRequiredData'));
       return;
     }
 
@@ -168,14 +184,19 @@ export default function AuthorizeScreen() {
       // Send approval to server
       const result = await api.approveAuthorization(signedApproval);
       
-      Alert.alert(
+      showAlert(
         t('success'),
         t('authorizationApproved'),
-        [{ text: t('ok'), onPress: () => router.back() }]
+        [], 
+        'notification'
       );
       
+      setTimeout(() => {
+        router.back();
+      }, 1500);
+      
     } catch (error) {
-      Alert.alert(
+      showAlert(
         t('error'),
         error instanceof Error ? error.message : t('failedToApprove'),
         [{ text: t('ok'), onPress: handleScanAgain }]
@@ -187,7 +208,7 @@ export default function AuthorizeScreen() {
 
   const handleReject = async () => {
     if (!contractNumber || !mobileVerifyCode) {
-      Alert.alert(t('error'), t('missingRequiredData'));
+      showAlert(t('error'), t('missingRequiredData'));
       return;
     }
 
@@ -200,14 +221,19 @@ export default function AuthorizeScreen() {
       // Send rejection to server
       const result = await api.rejectAuthorization(signedRejection);
       
-      Alert.alert(
+      showAlert(
         t('rejected'),
         t('authorizationRejected'),
-        [{ text: t('ok'), onPress: () => router.back() }]
+        [],
+        'notification'
       );
+
+      setTimeout(() => {
+        router.back();
+      }, 1500);
       
     } catch (error) {
-      Alert.alert(
+      showAlert(
         t('error'),
         error instanceof Error ? error.message : t('failedToReject'),
         [{ text: t('ok'), onPress: handleScanAgain }]
@@ -507,6 +533,14 @@ export default function AuthorizeScreen() {
           <FontAwesome5 name="headset" size={24} color={PurbankColors.accentDark} />
         </TouchableOpacity>
 
+        <CustomAlert 
+          visible={alertVisible}
+          title={alertTitle}
+          message={alertMessage}
+          buttons={alertButtons}
+          type={alertType}
+          onDismiss={() => setAlertVisible(false)}
+        />
       </View>
     </SafeAreaView>
   );
