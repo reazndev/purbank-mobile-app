@@ -362,13 +362,6 @@ export default function AuthorizeScreen() {
                 </>
               )}
 
-              {(authDetails.ipLocation || authDetails['ip-location']) && (
-                <>
-                  <Text style={styles.detailLabel}>{t('ipLocation')}:</Text>
-                  <Text style={styles.detailValue}>{authDetails.ipLocation || authDetails['ip-location']}</Text>
-                </>
-              )}
-
               {authDetails.deviceId && (
                 <>
                   <Text style={styles.detailLabel}>{t('deviceId')}:</Text>
@@ -407,7 +400,7 @@ export default function AuthorizeScreen() {
               {authDetails.amount && (
                 <>
                   <Text style={styles.detailLabel}>{t('amount')}:</Text>
-                  <Text style={styles.detailValue}>{authDetails.amount} {authDetails.currency}</Text>
+                  <Text style={styles.detailValue}>{Number(authDetails.amount).toFixed(2)} {authDetails.currency}</Text>
                 </>
               )}
 
@@ -432,10 +425,12 @@ export default function AuthorizeScreen() {
                 </>
               )}
 
-              {authDetails.executionDate && (
+              {(authDetails.executionDate || authDetails.instant) && (
                 <>
                   <Text style={styles.detailLabel}>{t('executionDate')}:</Text>
-                  <Text style={styles.detailValue}>{authDetails.executionDate}</Text>
+                  <Text style={styles.detailValue}>
+                    {authDetails.instant ? t('instant') : authDetails.executionDate}
+                  </Text>
                 </>
               )}
 
