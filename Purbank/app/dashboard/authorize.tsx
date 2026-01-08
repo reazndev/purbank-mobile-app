@@ -12,6 +12,7 @@ import { hasPrivateKey, deletePrivateKey } from '../../services/secureKeyStorage
 import { getSecureItem } from '../../services/secureAsyncStorage';
 import LanguageToggle from '@/components/LanguageToggle';
 import CustomAlert, { AlertButton } from '@/components/ui/CustomAlert';
+import ScreenHeader from '@/components/ui/ScreenHeader';
 
 export default function AuthorizeScreen() {
   const router = useRouter();
@@ -264,16 +265,7 @@ export default function AuthorizeScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.container}>
-          <TouchableOpacity 
-            onPress={() => router.back()} 
-            style={styles.backButton} 
-            accessibilityLabel="Back button" 
-            accessibilityRole="button"
-          >
-            <FontAwesome5 name="chevron-left" size={24} color={PurbankColors.black} />
-          </TouchableOpacity>
-
-          <LanguageToggle position="top-right" />
+          <ScreenHeader onBackPress={() => router.back()} />
 
           <View style={styles.contentContainer}>
             <FontAwesome5 name="camera-slash" size={60} color={PurbankColors.accentDark} style={styles.errorIcon} />
@@ -307,16 +299,7 @@ export default function AuthorizeScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         
-        <TouchableOpacity 
-          onPress={() => router.back()} 
-          style={styles.backButton} 
-          accessibilityLabel="Back button" 
-          accessibilityRole="button"
-        >
-          <FontAwesome5 name="chevron-left" size={24} color={PurbankColors.black} />
-        </TouchableOpacity>
-
-        <LanguageToggle position="top-right" />
+        <ScreenHeader onBackPress={() => router.back()} />
 
         {/* Show warning if device not registered or has backend issues */}
         {(hasRegisteredDevice === false || hasBackendRegistrationIssue) && (
@@ -547,12 +530,6 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  backButton: {
-    position: 'absolute',
-    top: 59, // Adjusted to match new padding/layout
-    left: 28,
-    zIndex: 10,
   },
   headerContainer: {
     alignItems: 'center',

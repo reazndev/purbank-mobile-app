@@ -5,7 +5,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState, useEffect, useRef } from 'react';
 import { PurbankColors } from '../../constants/theme';
 import { useLanguage } from '../../contexts/LanguageContext';
-import LanguageToggle from '../../components/LanguageToggle';
+import ScreenHeader from '../../components/ui/ScreenHeader';
 import { api } from '../../services/api';
 
 export default function EmailVerificationScreen() {
@@ -129,41 +129,33 @@ export default function EmailVerificationScreen() {
     }
   };
 
+  const handleCancel = () => {
+    Alert.alert(
+      t('cancel'),
+      t('cancelRegistrationWarning'),
+      [
+        {
+          text: t('continueRegistration'),
+          style: 'cancel',
+        },
+        {
+          text: t('cancelRegistration'),
+          style: 'destructive',
+          onPress: () => router.replace('/'),
+        }
+      ]
+    );
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        <TouchableOpacity 
-          onPress={() => {
-            Alert.alert(
-              t('cancel'),
-              t('cancelRegistrationWarning'),
-              [
-                {
-                  text: t('continueRegistration'),
-                  style: 'cancel',
-                },
-                {
-                  text: t('cancelRegistration'),
-                  style: 'destructive',
-                  onPress: () => router.replace('/'),
-                }
-              ]
-            );
-          }} 
-          style={styles.cancelButton} 
-          accessibilityLabel="Cancel registration" 
-          accessibilityRole="button"
-        >
-          <FontAwesome5 name="times" size={24} color={PurbankColors.black} />
-        </TouchableOpacity>
-
-        <LanguageToggle position="top-right" />
-
-        <View style={styles.headerContainer}>
-          <Text style={styles.headerTitle}>{t('emailVerification')}</Text>
-          <Text style={styles.headerSubtitle}>{t('emailVerificationHelper')}</Text>
-        </View>
+        <ScreenHeader
+          title={t('emailVerification')}
+          subtitle={t('emailVerificationHelper')}
+          onCancelPress={handleCancel}
+        />
 
         <View style={styles.contentContainer}>
           <View style={styles.formContainer}>
@@ -267,36 +259,9 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 24,
     paddingBottom: 24,
-    paddingTop: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  cancelButton: {
-    position: 'absolute',
-    top: 59,
-    left: 28,
-    zIndex: 10,
-    padding: 8,
-  },
-  headerContainer: {
-    alignItems: 'center',
-    marginTop: 0,
-  },
-  headerTitle: {
-    fontFamily: 'SpecialGothic-Medium',
-    fontSize: 26,
-    color: PurbankColors.black,
-    textAlign: 'center',
-    marginBottom: 12,
-  },
-  headerSubtitle: {
-    fontFamily: 'SpecialGothic-Regular',
-    fontSize: 14,
-    color: PurbankColors.accentDark,
-    textAlign: 'center',
-    paddingHorizontal: 20,
   },
   contentContainer: {
     flex: 1,

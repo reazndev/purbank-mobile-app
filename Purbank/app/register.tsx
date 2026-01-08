@@ -4,7 +4,7 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { PurbankColors } from '../constants/theme';
 import { useLanguage } from '../contexts/LanguageContext';
-import LanguageToggle from '../components/LanguageToggle';
+import ScreenHeader from '../components/ui/ScreenHeader';
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -14,22 +14,17 @@ export default function RegisterScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton} accessibilityLabel="Back button" accessibilityRole="button">
-          <FontAwesome5 name="chevron-left" size={24} color={PurbankColors.black} />
-        </TouchableOpacity>
-
-        <LanguageToggle position="top-right" />
-
-        {/* add logo */}
-        <View style={styles.headerContainer}>
-          <Image 
-            source={require('../assets/images/logo-colored.png')} 
-            style={[styles.headerIcon, { width: 30, height: 30 }]} 
-            resizeMode="contain"
-            accessibilityLabel="Purbank logo"
-          />
-          <Text style={styles.headerBrandName}>Purbank</Text>
-        </View>
+        <ScreenHeader onBackPress={() => router.back()}>
+          <View style={styles.headerContainer}>
+            <Image 
+              source={require('../assets/images/logo-colored.png')} 
+              style={[styles.headerIcon, { width: 30, height: 30 }]} 
+              resizeMode="contain"
+              accessibilityLabel="Purbank logo"
+            />
+            <Text style={styles.headerBrandName}>Purbank</Text>
+          </View>
+        </ScreenHeader>
 
         <View style={styles.contentContainer}>
           <Text style={styles.mainText} accessibilityLabel="Interest text">
@@ -59,20 +54,13 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        padding: 24,
+        paddingBottom: 24,
         alignItems: 'center',
         justifyContent: 'space-between',
-    },
-    backButton: {
-        position: 'absolute',
-        top: 69,
-        left: 28,
-        zIndex: 10,
     },
     headerContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginTop: 40,
     },
     headerIcon: {
         marginRight: 8,

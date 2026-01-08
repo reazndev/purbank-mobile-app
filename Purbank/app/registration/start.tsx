@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { PurbankColors } from '../../constants/theme';
 import { useLanguage } from '../../contexts/LanguageContext';
-import LanguageToggle from '../../components/LanguageToggle';
+import ScreenHeader from '../../components/ui/ScreenHeader';
 
 export default function RegistrationStartScreen() {
   const router = useRouter();
@@ -28,20 +28,10 @@ export default function RegistrationStartScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        <TouchableOpacity 
-          onPress={() => router.back()} 
-          style={styles.backButton} 
-          accessibilityLabel="Back button" 
-          accessibilityRole="button"
-        >
-          <FontAwesome5 name="chevron-left" size={24} color={PurbankColors.black} />
-        </TouchableOpacity>
-
-        <LanguageToggle position="top-right" />
-
-        <View style={styles.headerContainer}>
-          <Text style={styles.headerTitle}>{t('setup')}</Text>
-        </View>
+        <ScreenHeader 
+          title={t('setup')}
+          onBackPress={() => router.back()}
+        />
 
         <View style={styles.contentContainer}>
           <View style={styles.formContainer}>
@@ -97,34 +87,16 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 24,
     paddingBottom: 24,
-    paddingTop: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  backButton: {
-    position: 'absolute',
-    top: 69,
-    left: 28,
-    zIndex: 10,
-  },
-  headerContainer: {
-    alignItems: 'center',
-    marginTop: 20,
-  },
-  headerTitle: {
-    fontFamily: 'SpecialGothic-Medium',
-    fontSize: 26,
-    color: PurbankColors.black,
-    textAlign: 'center',
   },
   contentContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    paddingHorizontal: 10,
+    paddingHorizontal: 24,
   },
   formContainer: {
     width: '100%',

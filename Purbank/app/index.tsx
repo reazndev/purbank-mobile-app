@@ -5,8 +5,8 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { PurbankColors } from '@/constants/theme';
 import { useLanguage } from '@/contexts/LanguageContext';
-import LanguageToggle from '@/components/LanguageToggle';
 import { getSecureItem } from '../services/secureAsyncStorage';
+import ScreenHeader from '@/components/ui/ScreenHeader';
 
 export default function WelcomeScreen() {
   const { t } = useLanguage();
@@ -44,17 +44,17 @@ export default function WelcomeScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         
-        <LanguageToggle position="top-right" />
-        
-        <View style={styles.logoContainer}>
-          <Image 
-            source={require('../assets/images/logo-colored.png')} 
-            style={{ width: 100, height: 100 }} 
-            resizeMode="contain"
-            accessibilityLabel="Purbank logo"
-          />
-          <Text style={styles.brandName}>Purbank</Text>
-        </View>
+        <ScreenHeader>
+          <View style={styles.logoContainer}>
+            <Image 
+              source={require('../assets/images/logo-colored.png')} 
+              style={{ width: 100, height: 100 }} 
+              resizeMode="contain"
+              accessibilityLabel="Purbank logo"
+            />
+            <Text style={styles.brandName}>Purbank</Text>
+          </View>
+        </ScreenHeader>
 
         <View style={styles.actionContainer}>
 
@@ -83,9 +83,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 24,
     paddingBottom: 24,
-    paddingTop: 10,
   },
   logoContainer: {
     alignItems: 'center',
@@ -99,6 +97,7 @@ const styles = StyleSheet.create({
   },
   actionContainer: {
     width: '100%',
+    paddingHorizontal: 24,
     alignItems: 'center',
   },
   buttonPrimary: {

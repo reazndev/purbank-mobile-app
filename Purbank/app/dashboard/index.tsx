@@ -4,9 +4,9 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { PurbankColors } from '@/constants/theme';
 import { useLanguage } from '@/contexts/LanguageContext';
-import LanguageToggle from '@/components/LanguageToggle';
 import { removeSecureItem } from '../../services/secureAsyncStorage';
 import { usePreventBack } from '../../hooks/usePreventBack';
+import ScreenHeader from '@/components/ui/ScreenHeader';
 
 export default function DashboardScreen() {
   usePreventBack();
@@ -27,17 +27,17 @@ export default function DashboardScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         
-        <LanguageToggle position="top-right" />
-
-        <View style={styles.headerContainer}>
-          <Image 
-            source={require('../../assets/images/logo-colored.png')} 
-            style={[styles.headerIcon, { width: 30, height: 30 }]} 
-            resizeMode="contain"
-            accessibilityLabel="Purbank logo"
-          />
-          <Text style={styles.headerBrandName}>Purbank</Text>
-        </View>
+        <ScreenHeader>
+          <View style={styles.headerContainer}>
+            <Image 
+              source={require('../../assets/images/logo-colored.png')} 
+              style={[styles.headerIcon, { width: 30, height: 30 }]} 
+              resizeMode="contain"
+              accessibilityLabel="Purbank logo"
+            />
+            <Text style={styles.headerBrandName}>Purbank</Text>
+          </View>
+        </ScreenHeader>
 
         <ScrollView style={styles.contentContainer} contentContainerStyle={styles.contentContainerInner}>
           <Text style={styles.welcomeText}>{t('welcome')}</Text>
@@ -76,16 +76,12 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 24,
     paddingBottom: 24,
-    paddingTop: 10,
     alignItems: 'center',
   },
   headerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 0,
-    marginBottom: 20,
   },
   headerIcon: {
     marginRight: 8,
@@ -98,10 +94,12 @@ const styles = StyleSheet.create({
   contentContainer: {
     flex: 1,
     width: '100%',
+    paddingHorizontal: 24,
   },
   contentContainerInner: {
     alignItems: 'center',
     paddingBottom: 20,
+    paddingTop: 20,
   },
   welcomeText: {
     fontFamily: 'SpecialGothic-Bold',

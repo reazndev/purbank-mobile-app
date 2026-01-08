@@ -5,7 +5,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { PurbankColors } from '../../constants/theme';
 import { useLanguage } from '../../contexts/LanguageContext';
-import LanguageToggle from '../../components/LanguageToggle';
+import ScreenHeader from '../../components/ui/ScreenHeader';
 import { api } from '../../services/api';
 import * as Device from 'expo-device';
 import { Platform } from 'react-native';
@@ -138,22 +138,11 @@ export default function CompleteRegistrationScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        {!success && (
-          <TouchableOpacity 
-            onPress={handleCancel} 
-            style={styles.cancelButton} 
-            accessibilityLabel="Cancel registration" 
-            accessibilityRole="button"
-          >
-            <Text style={styles.cancelButtonText}>{t('cancel')}</Text>
-          </TouchableOpacity>
-        )}
-
-        <LanguageToggle position="top-right" />
-
-        <View style={styles.headerContainer}>
-          <Text style={styles.headerTitle}>{t('setup')}</Text>
-        </View>
+        <ScreenHeader
+          title={t('setup')}
+          onCancelPress={!success ? handleCancel : undefined}
+          showLanguageToggle={true}
+        />
 
         <View style={styles.contentContainer}>
           {error ? (
@@ -213,35 +202,9 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 24,
     paddingBottom: 24,
-    paddingTop: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  cancelButton: {
-    position: 'absolute',
-    top: 69,
-    left: 28,
-    zIndex: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-  },
-  cancelButtonText: {
-    fontFamily: 'SpecialGothic-Medium',
-    fontSize: 16,
-    color: PurbankColors.black,
-    textTransform: 'uppercase',
-  },
-  headerContainer: {
-    alignItems: 'center',
-    marginTop: 20,
-  },
-  headerTitle: {
-    fontFamily: 'SpecialGothic-Medium',
-    fontSize: 26,
-    color: PurbankColors.black,
-    textAlign: 'center',
   },
   contentContainer: {
     flex: 1,
