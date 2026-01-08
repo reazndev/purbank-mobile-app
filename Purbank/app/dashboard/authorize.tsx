@@ -299,7 +299,10 @@ export default function AuthorizeScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         
-        <ScreenHeader onBackPress={() => router.back()} />
+        <ScreenHeader 
+          onBackPress={() => router.back()} 
+          title={!authDetails ? t('scanQRCode') : undefined}
+        />
 
         {/* Show warning if device not registered or has backend issues */}
         {(hasRegisteredDevice === false || hasBackendRegistrationIssue) && (
@@ -461,10 +464,6 @@ export default function AuthorizeScreen() {
           </ScrollView>
         ) : (
           <>
-            <View style={styles.headerContainer}>
-              <Text style={styles.headerTitle} accessibilityRole="header">{t('scanQRCode')}</Text>
-            </View>
-
             <View style={styles.contentContainer}>
               {isProcessing ? (
                 <View style={styles.loadingContainer}>
