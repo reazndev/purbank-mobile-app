@@ -62,57 +62,25 @@ export const useLanguage = () => {
 
 const translations: Record<Language, Record<string, string>> = {
   de: {
-    dashboard: 'Dashboard',
-    wealth: 'Vermögen',
-    transactions: 'Transaktionen',
-    analytics: 'Analyse',
     logout: 'Abmelden',
-    dark: 'Dunkel',
-    light: 'Hell',
     back: 'Zurück',
-    close: 'Schließen',
     cancel: 'Abbrechen',
-    confirm: 'Bestätigen',
-    save: 'Speichern',
     
     setup: 'Einrichten',
-    loginFromDevice: 'Anmelden mit Kontonummer',
     createAccount: 'Konto eröffnen',
     
-    loginTitle: 'Login',
     contractNumber: 'Vertragsnummer',
-    password: 'Passwort',
-    loginButton: 'Anmelden',
-    newRegistration: 'Neu? Erstanmeldung',
-    forgotPassword: 'Passwort vergessen?',
     
     thankYouInterest: 'Vielen Dank für Ihr Interesse an',
     toOpenAccount: 'Zum Konto eröffnen',
     visitNearestBranch: 'bitte die nächste Filiale besuchen.',
-    createAccountTitle: 'Konto eröffnen',
-    createAccountContent: 'Kontaktieren Sie die nächste Purbank Filiale um ein Konto zu eröffnen!',
-    
-    supportTitle: 'Support',
-    supportContent: 'Benötigen Sie Hilfe? Kontaktieren Sie unser Support-Team für alle Fragen rund um Ihr Purbank Konto. Wir sind gerne für Sie da.',
-    phoneLabel: 'Telefon:',
-    emailLabel: 'Email:',
-    
-    viewInEnglish: 'View this page in English',
-    viewInGerman: 'Diese Seite auf Deutsch anzeigen',
-    selectLanguage: 'Sprache auswählen',
-    languageSettings: 'Spracheinstellungen',
     
     welcome: 'Willkommen',
-    settings: 'Einstellungen',
-    profile: 'Profil',
-    account: 'Konto',
     loading: 'Lädt...',
     error: 'Fehler',
     success: 'Erfolg',
     
     scanQRCode: 'QR-Code scannen',
-    qrScanned: 'QR-Code gescannt',
-    scannedData: 'Gescannte Daten',
     scanAgain: 'Erneut scannen',
     noCameraPermission: 'Keine Kameraberechtigung',
     cameraPermissionRequired: 'Kamerazugriff ist erforderlich, um QR-Codes zu scannen',
@@ -167,12 +135,10 @@ const translations: Record<Language, Record<string, string>> = {
     contractNumberHelper: 'Geben Sie Ihre 8-stellige Vertragsnummer ein',
     secureEnclave: 'Geschützt durch Secure Enclave',
     
-    login: 'Anmelden',
     enterContractNumber: 'Bitte geben Sie Ihre Vertragsnummer ein',
     enterContractNumberToLogin: 'Geben Sie Ihre Vertragsnummer ein, um sich bei Ihrem Konto anzumelden',
     authorize: 'Autorisieren',
     authorizeAction: 'Aktion autorisieren',
-    accounts: 'Konten',
     
     // Authorize screen
     contractNumberNotFound: 'Vertragsnummer nicht gefunden. Bitte melden Sie sich erneut an.',
@@ -196,7 +162,6 @@ const translations: Record<Language, Record<string, string>> = {
     // Authorization details
     actionType: 'Aktionstyp',
     ipAddress: 'IP-Adresse',
-    ipLocation: 'Standort',
     amount: 'Betrag',
     currency: 'Währung',
     recipient: 'Empfänger',
@@ -210,57 +175,25 @@ const translations: Record<Language, Record<string, string>> = {
     requestedAt: 'Angefordert am',
   },
   en: {
-    dashboard: 'Dashboard',
-    wealth: 'Wealth',
-    transactions: 'Transactions',
-    analytics: 'Analytics',
     logout: 'Logout',
-    dark: 'Dark',
-    light: 'Light',
     back: 'Back',
-    close: 'Close',
     cancel: 'Cancel',
-    confirm: 'Confirm',
-    save: 'Save',
     
     setup: 'Setup',
-    loginFromDevice: 'Login with contract number',
     createAccount: 'Create account',
     
-    loginTitle: 'Login',
     contractNumber: 'Account Number',
-    password: 'Password',
-    loginButton: 'Sign In',
-    newRegistration: 'New? Initial Registration',
-    forgotPassword: 'Forgot password?',
     
     thankYouInterest: 'Thank you for your interest in',
     toOpenAccount: 'To open an account',
     visitNearestBranch: 'please visit the nearest branch.',
-    createAccountTitle: 'Open Account',
-    createAccountContent: 'Please contact your nearest Purbank branch to open an account!',
-    
-    supportTitle: 'Support',
-    supportContent: 'Need help? Contact our support team for all questions regarding your Purbank account. We are here to assist you.',
-    phoneLabel: 'Phone:',
-    emailLabel: 'Email:',
-    
-    viewInEnglish: 'View this page in English',
-    viewInGerman: 'Diese Seite auf Deutsch anzeigen',
-    selectLanguage: 'Select Language',
-    languageSettings: 'Language Settings',
     
     welcome: 'Welcome',
-    settings: 'Settings',
-    profile: 'Profile',
-    account: 'Account',
     loading: 'Loading...',
     error: 'Error',
     success: 'Success',
     
     scanQRCode: 'Scan QR Code',
-    qrScanned: 'QR Code Scanned',
-    scannedData: 'Scanned Data',
     scanAgain: 'Scan Again',
     noCameraPermission: 'No Camera Permission',
     cameraPermissionRequired: 'Camera access is required to scan QR codes',
@@ -315,12 +248,10 @@ const translations: Record<Language, Record<string, string>> = {
     contractNumberHelper: 'Enter your 8 digit contract number',
     secureEnclave: 'Protected by Secure Enclave',
     
-    login: 'Login',
     enterContractNumber: 'Please enter your contract number',
     enterContractNumberToLogin: 'Enter your contract number to log in to your account',
     authorize: 'Authorize',
     authorizeAction: 'Authorize action',
-    accounts: 'Accounts',
     
     // Authorize screen
     contractNumberNotFound: 'Contract number not found. Please log in again.',
@@ -344,7 +275,6 @@ const translations: Record<Language, Record<string, string>> = {
     // Authorization details
     actionType: 'Action Type',
     ipAddress: 'IP Address',
-    ipLocation: 'Location',
     amount: 'Amount',
     currency: 'Currency',
     recipient: 'Recipient',

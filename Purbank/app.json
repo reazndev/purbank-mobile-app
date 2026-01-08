@@ -4,7 +4,7 @@
     "slug": "purbank",
     "version": "1.0.1",
     "orientation": "portrait",
-    "icon": "./assets/images/playstore.png",
+    "icon": "./assets/images/icon-smaller.png",
     "scheme": "purbank",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -15,7 +15,7 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/playstore.png"
+        "foregroundImage": "./assets/images/icon-smaller.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -23,7 +23,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/playstore.png"
+      "favicon": "./assets/images/icon-smaller.png"
     },
     "plugins": [
       "expo-router",
