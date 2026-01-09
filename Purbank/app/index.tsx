@@ -1,36 +1,66 @@
-import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
-import { Link } from 'expo-router';
+import { StyleSheet, View, Text, TouchableOpacity, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link, useRouter } from 'expo-router';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
 import { PurbankColors } from '@/constants/theme';
 import { useLanguage } from '@/contexts/LanguageContext';
-import LanguageToggle from '@/components/LanguageToggle';
+import { getSecureItem } from '../services/secureAsyncStorage';
+import ScreenHeader from '@/components/ui/ScreenHeader';
 
 export default function WelcomeScreen() {
   const { t } = useLanguage();
+  const router = useRouter();
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  
+  useEffect(() => {
+    checkExistingLogin();
+  }, []);
+
+  const checkExistingLogin = async () => {
+    try {
+      const contractNumber = await getSecureItem('contractNumber');
+      if (contractNumber) {
+        router.replace('/dashboard');
+        return;
+      }
+    } catch (error) {
+    } finally {
+      setIsCheckingAuth(false);
+    }
+  };
+
+  if (isCheckingAuth) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.container}>
+          <Text style={styles.brandName}>Purbank</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
   
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         
-        <LanguageToggle position="top-right" />
-        
-        <View style={styles.logoContainer}>
-          {/* placeholder for logo */}
-          <FontAwesome5 name="university" size={100} color={PurbankColors.black} accessibilityLabel="Purbank logo" />
-          <Text style={styles.brandName}>Purbank</Text>
-        </View>
+        <ScreenHeader>
+          <View style={styles.logoContainer}>
+            <Image 
+              source={require('../assets/images/logo-colored.png')} 
+              style={{ width: 100, height: 100 }} 
+              resizeMode="contain"
+              accessibilityLabel="Purbank logo"
+            />
+            <Text style={styles.brandName}>Purbank</Text>
+          </View>
+        </ScreenHeader>
 
         <View style={styles.actionContainer}>
 
-          <Link href="/setup" asChild accessibilityRole="button">
+          <Link href="/registration/start" asChild accessibilityRole="button">
             <TouchableOpacity style={styles.buttonPrimary}>
               <Text style={styles.buttonPrimaryText}>{t('setup')}</Text>
-            </TouchableOpacity>
-          </Link>
-
-          <Link href="/login" asChild accessibilityRole="button">
-            <TouchableOpacity style={styles.buttonSecondary}>
-              <Text style={styles.buttonSecondaryText}>{t('loginFromDevice')}</Text>
             </TouchableOpacity>
           </Link>
 
@@ -51,13 +81,13 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 24,
+    paddingBottom: 24,
   },
   logoContainer: {
     alignItems: 'center',
-    marginTop: 60,
+    marginTop: 20,
   },
   brandName: {
     fontSize: 32,
@@ -67,6 +97,7 @@ const styles = StyleSheet.create({
   },
   actionContainer: {
     width: '100%',
+    paddingHorizontal: 24,
     alignItems: 'center',
   },
   buttonPrimary: {

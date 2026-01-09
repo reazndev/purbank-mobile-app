@@ -1,0 +1,156 @@
+import { StyleSheet, View, Text, TouchableOpacity, TextInput, Linking } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { FontAwesome5 } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { PurbankColors } from '../../constants/theme';
+import { useLanguage } from '../../contexts/LanguageContext';
+import ScreenHeader from '../../components/ui/ScreenHeader';
+
+export default function RegistrationStartScreen() {
+  const router = useRouter();
+  const { t } = useLanguage();
+  const [vertragsnummer, setVertragsnummer] = useState('');
+  const [isLoading] = useState(false);
+
+  const isFormValid = vertragsnummer.trim().length > 0;
+
+  const handleContinue = () => {
+    if (!isFormValid) return;
+
+    router.push({
+        pathname: '/registration/code',
+        params: { vertragsnummer }
+        });
+    };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+
+        <ScreenHeader 
+          title={t('setup')}
+          onBackPress={() => router.back()}
+        />
+
+        <View style={styles.contentContainer}>
+          <View style={styles.formContainer}>
+            
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>{t('vertragsnummer')}</Text>
+              <TextInput
+                style={styles.input}
+                value={vertragsnummer}
+                onChangeText={setVertragsnummer}
+                keyboardType="numeric"
+                autoCapitalize="none"
+                autoCorrect={false}
+                editable={!isLoading}
+                autoFocus={true}
+                accessibilityLabel={t('vertragsnummer')}
+              />
+            </View>
+
+            <TouchableOpacity 
+              style={[styles.buttonPrimary, (!isFormValid || isLoading) && styles.buttonDisabled]}
+              onPress={handleContinue}
+              disabled={!isFormValid || isLoading}
+              accessibilityLabel={t('continueButton')}
+              accessibilityRole="button"
+            >
+              <Text style={styles.buttonPrimaryText}>
+                {isLoading ? t('loading') : t('continueButton')}
+              </Text>
+            </TouchableOpacity>
+
+          </View>
+        </View>
+
+        <TouchableOpacity 
+          style={styles.footerIcon} 
+          onPress={() => Linking.openURL('https://purbank.ch/support').catch(() => {})}
+          accessibilityLabel="Support button" 
+          accessibilityRole="button"
+        >
+          <FontAwesome5 name="headset" size={24} color={PurbankColors.accentDark} />
+        </TouchableOpacity>
+
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: PurbankColors.white,
+  },
+  container: {
+    flex: 1,
+    paddingBottom: 24,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  contentContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    paddingHorizontal: 24,
+  },
+  formContainer: {
+    width: '100%',
+    maxWidth: 400,
+  },
+  inputGroup: {
+    marginBottom: 24,
+  },
+  label: {
+    fontFamily: 'SpecialGothic-Regular',
+    fontSize: 14,
+    color: PurbankColors.black,
+    marginBottom: 8,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  input: {
+    borderBottomWidth: 1,
+    borderBottomColor: PurbankColors.gray,
+    paddingVertical: 12,
+    paddingHorizontal: 4,
+    fontFamily: 'SpecialGothic-Regular',
+    fontSize: 16,
+    color: PurbankColors.black,
+  },
+  helperText: {
+    fontFamily: 'SpecialGothic-Regular',
+    fontSize: 12,
+    color: PurbankColors.accentDark,
+    marginTop: 6,
+  },
+  buttonPrimary: {
+    backgroundColor: PurbankColors.black,
+    paddingVertical: 16,
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  buttonPrimaryText: {
+    color: PurbankColors.white,
+    fontSize: 16,
+    fontFamily: 'SpecialGothic-Medium',
+  },
+  buttonDisabled: {
+    backgroundColor: PurbankColors.gray,
+    opacity: 0.6,
+  },
+  footerIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: PurbankColors.accentLight,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+});

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, StyleSheet, View } from 'react-native';
+import { TouchableOpacity, StyleSheet, View, ViewStyle } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import { PurbankColors } from '../constants/theme';
@@ -8,12 +8,14 @@ interface LanguageToggleProps {
   position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'inline';
   size?: number;
   color?: string;
+  style?: ViewStyle;
 }
 
 export default function LanguageToggle({ 
   position = 'top-right', 
   size = 24,
-  color = PurbankColors.black 
+  color = PurbankColors.black,
+  style
 }: LanguageToggleProps) {
   const { language, setLanguage } = useLanguage();
 
@@ -28,9 +30,9 @@ export default function LanguageToggle({
     
     switch (position) {
       case 'top-right':
-        return { ...baseStyle, top: 59, right: 28 };
+        return { ...baseStyle, top: 10, right: 28 };
       case 'top-left':
-        return { ...baseStyle, top: 59, left: 28 };
+        return { ...baseStyle, top: 10, left: 28 };
       case 'bottom-right':
         return { ...baseStyle, bottom: 28, right: 28 };
       case 'bottom-left':
@@ -42,7 +44,7 @@ export default function LanguageToggle({
 
   return (
     <TouchableOpacity 
-      style={[styles.button, getPositionStyle()]} 
+      style={[styles.button, getPositionStyle(), style]} 
       onPress={toggleLanguage}
       accessibilityLabel={`Switch to ${language === 'en' ? 'German' : 'English'}`}
       accessibilityRole="button"
