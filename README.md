@@ -38,5 +38,5 @@ List of devices attached
 npm run android
 ```
 
-*Dies kann beim ersten Start ein paar Minuten dauern, danach sollte es aber innert Sekunden starten.
+*Dies kann beim ersten Start ein paar Minuten dauern, danach sollte es aber innert Sekunden starten.*
 
