@@ -14,7 +14,7 @@ cp .env-example .env
 
 In ```.env```:
 
-IP Addresse des Computers angeben auf dem das Backend läuft.
+IP Adresse des Computers angeben auf dem das Backend läuft.
 
 Beispiel:
 ```env
