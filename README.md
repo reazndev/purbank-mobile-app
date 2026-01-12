@@ -4,7 +4,7 @@
    1. Node.js (LTS Version) installiert.
    2. Android Studio installiert (inkl. Android SDK & Command-line Tools).
    3. JAVA_HOME Umgebungsvariable gesetzt (JDK 17 oder 21 empfohlen).
-   4. Ein Android-Gerät per USB angeschlossen und ich gleichen Netzwerk.
+   4. Ein Android-Gerät per USB angeschlossen und im gleichen Netzwerk.
 
 Im Ordner ```/purbank-mobile-app/Purbank/```
 
